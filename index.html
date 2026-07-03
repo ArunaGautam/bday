@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Krishna 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Festive bunting garland across the top -->
+  <div class="garland" aria-hidden="true">
+    <div class="garland-flags"></div>
+    <div class="garland-text">🎉 HAPPY BIRTHDAY KRISHNA 🎉</div>
+  </div>
+
+  <!-- Floating background hearts/balloons -->
+  <div class="bg-decor" aria-hidden="true"></div>
+
+  <!-- Music control -->
+  <button id="musicBtn" class="music-btn" title="Play / pause music">🎵</button>
+  <audio id="bgSong" loop>
+    <!-- 🎵 ADD YOUR SONG HERE: put your file at assets/song/song.mp3 -->
+    <source src="assets/song/song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="stage">
+
+    <!-- ============ SCENE 0: START ============ -->
+    <section class="scene active" data-scene="start">
+      <div class="card pop">
+        <h1 class="title">Psssst... it's someone's special day 🤫</h1>
+        <p class="subtitle">A little gift is waiting for <span class="name">Krishna</span> <br/><small>(yes you, mottu 🥰)</small></p>
+
+        <div class="giftbox" id="giftbox" title="Tap to open">
+          <div class="gift-lid"><span class="gift-bow">🎀</span></div>
+          <div class="gift-body"></div>
+          <div class="gift-hint">tap to open 👆</div>
+        </div>
+
+        <button class="btn primary hidden" id="beginBtn" data-next>Let's go 🎈</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 0.5: ASK FOR A JOKE ============ -->
+    <section class="scene" data-scene="askjoke">
+      <div class="card">
+        <div class="emoji-big">🤭</div>
+        <h2 class="title" id="askTitle">Oyeee mottu... can I tell you a joke? 🥺</h2>
+        <p class="subtitle" id="askSub">pretty pleaseee 💛</p>
+        <div class="btn-row" id="askBtns">
+          <button class="btn primary" id="jokeYes">Yesss tell me 😄</button>
+          <button class="btn ghost" id="jokeNo">Nah not now 😒</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 1: KNOCK KNOCK ============ -->
+    <section class="scene" data-scene="knock">
+      <div class="card">
+        <div class="emoji-big">🚪</div>
+        <h2 class="title" id="knockText">Knock knock...</h2>
+        <p class="subtitle" id="knockSub">🚪✨</p>
+        <div class="btn-row" id="knockBtns">
+          <button class="btn primary" id="knockStep">Who's there? 👀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 2: HOTTEST GIRL QUIZ ============ -->
+    <section class="scene" data-scene="hottest">
+      <div class="card">
+        <div class="emoji-big">🔥😍</div>
+        <h2 class="title">Quiz time! Who's the hottest girl in the world?</h2>
+        <p class="subtitle">Choose wisely... 🤔</p>
+        <div class="btn-row wrap" id="hottestBtns">
+          <button class="btn" data-hot="me">Me 💁</button>
+          <button class="btn" data-hot="you">You 😎</button>
+          <button class="btn" data-hot="celeb">Some celebrity ✨</button>
+        </div>
+        <p class="reveal" id="hottestReveal"></p>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 3: BRAVERY ============ -->
+    <section class="scene" data-scene="brave">
+      <div class="card">
+        <div class="emoji-big">🦁💪</div>
+        <h2 class="title">She's SO brave, she can fight anything!</h2>
+        <p class="subtitle" id="braveSub">Fearless. Bold. Unstoppable. 🛡️</p>
+        <div class="btn-row" id="braveBtns">
+          <button class="btn primary" id="braveStep">Prove it 😤</button>
+        </div>
+        <p class="reveal" id="braveReveal"></p>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 4: BLOW CANDLES ============ -->
+    <section class="scene" data-scene="candles">
+      <div class="card">
+        <div class="cake-wrap">
+          <div class="cake" id="cake">
+            <div class="cake-top"></div>
+            <div class="cake-mid"></div>
+            <div class="cake-bottom"></div>
+            <div class="candle"><span class="flame" data-flame></span></div>
+            <div class="candle"><span class="flame" data-flame></span></div>
+            <div class="candle"><span class="flame" data-flame></span></div>
+          </div>
+        </div>
+        <h2 class="title">Do you wanna blow the candles? 🕯️</h2>
+        <p class="subtitle">Make a wish first... 🌟</p>
+        <div class="btn-row" id="candleBtns">
+          <button class="btn primary" data-answer="yes" data-target="candles">Yes! 🥳</button>
+          <button class="btn ghost runaway" data-answer="no">No 🙄</button>
+        </div>
+        <p class="reveal" id="candleReveal"></p>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 5: CUT CAKE ============ -->
+    <section class="scene" data-scene="cutcake">
+      <div class="card">
+        <div class="cake-wrap">
+          <div class="cake cut-ready" id="cake2">
+            <div class="cake-top"></div>
+            <div class="cake-mid"></div>
+            <div class="cake-bottom"></div>
+            <div class="knife" id="knife">🔪</div>
+          </div>
+        </div>
+        <h2 class="title">Now... wanna cut the cake? 🍰</h2>
+        <p class="subtitle">First slice is yours, birthday girl 💕</p>
+        <div class="btn-row" id="cutBtns">
+          <button class="btn primary" data-answer="yes" data-target="cutcake">Yes, let's cut! 🔪</button>
+          <button class="btn ghost runaway" data-answer="no">No 😪</button>
+        </div>
+        <p class="reveal" id="cutReveal"></p>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 6: PHOTO GALLERY ============ -->
+    <section class="scene" data-scene="photos">
+      <div class="card wide">
+        <div class="emoji-big">📸</div>
+        <h2 class="title">A few of my favourite yous 💖</h2>
+        <div class="gallery">
+          <!-- 📷 ADD YOUR 4 PHOTOS: replace src with assets/photos/photo1.jpg ... photo4.jpg -->
+          <div class="frame"><img src="assets/photos/photo1.jpg" alt="Krishna 1" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 1</span></div>
+          <div class="frame"><img src="assets/photos/photo2.jpg" alt="Krishna 2" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 2</span></div>
+          <div class="frame"><img src="assets/photos/photo3.jpg" alt="Krishna 3" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 3</span></div>
+          <div class="frame"><img src="assets/photos/photo4.jpg" alt="Krishna 4" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 4</span></div>
+        </div>
+        <button class="btn primary" data-next>Almost there... 🎉</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 6.5: LETTER ============ -->
+    <section class="scene" data-scene="letter">
+      <div class="card">
+        <div class="emoji-big">💌</div>
+        <h2 class="title">A little note for you...</h2>
+        <div class="letter">
+          <p id="letterText"></p>
+          <span class="letter-caret" id="letterCaret">|</span>
+        </div>
+        <button class="btn primary hidden" id="letterNext" data-next>Aww 🥹 continue</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 7: FINALE ============ -->
+    <section class="scene" data-scene="finale">
+      <div class="card">
+        <div class="emoji-big">🎂🎉</div>
+        <h1 class="title big-title">Happy Birthday, <span class="name">Krishna!</span></h1>
+        <p class="subtitle">You're the worlds best scientist, the hottest girl, the bravest heart<br/>and the sweetest human I know. Have the most amazing day, mottu katori tumda koki! 💛✨</p>
+        <button class="btn primary" id="celebrateBtn">Celebrate again 🎊</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
