@@ -6,15 +6,20 @@
   <title>Happy Birthday Krishna 🎂</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Great+Vibes&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Festive bunting garland across the top -->
+  <!-- Birthday banner across the top -->
   <div class="garland" aria-hidden="true">
-    <div class="garland-flags"></div>
-    <div class="garland-text">🎉 HAPPY BIRTHDAY KRISHNA 🎉</div>
+    <div class="garland-text">🎂 Happy Birthday Krishna 🎂</div>
   </div>
+
+  <!-- Decorative lily flower corners -->
+  <div class="lily-corner top-left" aria-hidden="true">🪷🌸🌼</div>
+  <div class="lily-corner top-right" aria-hidden="true">🌼🌸🪷</div>
+  <div class="lily-corner bottom-left" aria-hidden="true">🌸🌺🪷</div>
+  <div class="lily-corner bottom-right" aria-hidden="true">🪷🌺🌸</div>
 
   <!-- Floating background hearts/balloons -->
   <div class="bg-decor" aria-hidden="true"></div>
@@ -31,8 +36,13 @@
     <!-- ============ SCENE 0: START ============ -->
     <section class="scene active" data-scene="start">
       <div class="card pop">
-        <h1 class="title">Psssst... it's someone's special day 🤫</h1>
+        <h1 class="title">Yayyy... it's someone's special day 🥳</h1>
         <p class="subtitle">A little gift is waiting for <span class="name">Krishna</span> <br/><small>(yes you, mottu 🥰)</small></p>
+
+        <p class="song-verse">🎶 Happy birthday to you 🎶<br/>
+        all the animals in the zoo 🦁🐘<br/>
+        I went to the zoo, I saw a big monkey 🐒<br/>
+        and I thought it was you! 😝</p>
 
         <div class="giftbox" id="giftbox" title="Tap to open">
           <div class="gift-lid"><span class="gift-bow">🎀</span></div>
@@ -48,11 +58,11 @@
     <section class="scene" data-scene="askjoke">
       <div class="card">
         <div class="emoji-big">🤭</div>
-        <h2 class="title" id="askTitle">Oyeee mottu... can I tell you a joke? 🥺</h2>
-        <p class="subtitle" id="askSub">pretty pleaseee 💛</p>
+        <h2 class="title" id="askTitle">Wait— can I tell you a joke, mottu?</h2>
+        <p class="subtitle" id="askSub">it's a good one, promise 😄</p>
         <div class="btn-row" id="askBtns">
-          <button class="btn primary" id="jokeYes">Yesss tell me 😄</button>
-          <button class="btn ghost" id="jokeNo">Nah not now 😒</button>
+          <button class="btn primary" id="jokeYes">Go on 😄</button>
+          <button class="btn ghost" id="jokeNo">Not now 🙈</button>
         </div>
       </div>
     </section>
@@ -73,12 +83,12 @@
     <section class="scene" data-scene="hottest">
       <div class="card">
         <div class="emoji-big">🔥😍</div>
-        <h2 class="title">Quiz time! Who's the hottest girl in the world?</h2>
-        <p class="subtitle">Choose wisely... 🤔</p>
+        <h2 class="title">Who's the hottest girl in the world?</h2>
+        <p class="subtitle">go on, take a guess 🤔</p>
         <div class="btn-row wrap" id="hottestBtns">
-          <button class="btn" data-hot="me">Me 💁</button>
-          <button class="btn" data-hot="you">You 😎</button>
-          <button class="btn" data-hot="celeb">Some celebrity ✨</button>
+          <button class="btn" data-hot="celeb">A celebrity ✨</button>
+          <button class="btn" data-hot="model">A supermodel 💃</button>
+          <button class="btn" data-hot="miss">Miss Universe 👑</button>
         </div>
         <p class="reveal" id="hottestReveal"></p>
       </div>
@@ -88,7 +98,7 @@
     <section class="scene" data-scene="brave">
       <div class="card">
         <div class="emoji-big">🦁💪</div>
-        <h2 class="title">She's SO brave, she can fight anything!</h2>
+        <h2 class="title">She's so brave, she can fight anything!</h2>
         <p class="subtitle" id="braveSub">Fearless. Bold. Unstoppable. 🛡️</p>
         <div class="btn-row" id="braveBtns">
           <button class="btn primary" id="braveStep">Prove it 😤</button>
@@ -114,7 +124,7 @@
         <p class="subtitle">Make a wish first... 🌟</p>
         <div class="btn-row" id="candleBtns">
           <button class="btn primary" data-answer="yes" data-target="candles">Yes! 🥳</button>
-          <button class="btn ghost runaway" data-answer="no">No 🙄</button>
+          <button class="btn ghost" data-answer="no">No 🙈</button>
         </div>
         <p class="reveal" id="candleReveal"></p>
       </div>
@@ -134,8 +144,8 @@
         <h2 class="title">Now... wanna cut the cake? 🍰</h2>
         <p class="subtitle">First slice is yours, birthday girl 💕</p>
         <div class="btn-row" id="cutBtns">
-          <button class="btn primary" data-answer="yes" data-target="cutcake">Yes, let's cut! 🔪</button>
-          <button class="btn ghost runaway" data-answer="no">No 😪</button>
+          <button class="btn primary" data-answer="yes" data-target="cutcake">Yes! 🍰</button>
+          <button class="btn ghost" data-answer="no">No 🙈</button>
         </div>
         <p class="reveal" id="cutReveal"></p>
       </div>
@@ -144,16 +154,15 @@
     <!-- ============ SCENE 6: PHOTO GALLERY ============ -->
     <section class="scene" data-scene="photos">
       <div class="card wide">
-        <div class="emoji-big">📸</div>
-        <h2 class="title">A few of my favourite yous 💖</h2>
+        <div class="emoji-big">🌸</div>
+        <h2 class="title">Look how pretty you are, mottu 🥹💗</h2>
         <div class="gallery">
-          <!-- 📷 ADD YOUR 4 PHOTOS: replace src with assets/photos/photo1.jpg ... photo4.jpg -->
-          <div class="frame"><img src="assets/photos/photo1.jpg" alt="Krishna 1" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 1</span></div>
-          <div class="frame"><img src="assets/photos/photo2.jpg" alt="Krishna 2" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 2</span></div>
-          <div class="frame"><img src="assets/photos/photo3.jpg" alt="Krishna 3" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 3</span></div>
-          <div class="frame"><img src="assets/photos/photo4.jpg" alt="Krishna 4" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 4</span></div>
+          <div class="frame"><img src="assets/photos/photo1.png" alt="Krishna 1" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 1</span></div>
+          <div class="frame"><img src="assets/photos/photo2.png" alt="Krishna 2" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 2</span></div>
+          <div class="frame"><img src="assets/photos/photo3.png" alt="Krishna 3" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 3</span></div>
+          <div class="frame"><img src="assets/photos/photo4.png" alt="Krishna 4" onerror="this.parentNode.classList.add('empty')" /><span class="ph">Photo 4</span></div>
         </div>
-        <button class="btn primary" data-next>Almost there... 🎉</button>
+        <button class="btn primary" data-next>chalo bht dekh liya khud ko, aage bdh 😂</button>
       </div>
     </section>
 
@@ -175,8 +184,28 @@
       <div class="card">
         <div class="emoji-big">🎂🎉</div>
         <h1 class="title big-title">Happy Birthday, <span class="name">Krishna!</span></h1>
-        <p class="subtitle">You're the worlds best scientist, the hottest girl, the bravest heart<br/>and the sweetest human I know. Have the most amazing day, mottu katori tumda koki! 💛✨</p>
-        <button class="btn primary" id="celebrateBtn">Celebrate again 🎊</button>
+        <p class="subtitle">You're the worlds best scientist, the hottest girl, the bravest heart<br/>and the sweetest human I know. May all your wishes come true this year and always. ❤️</p>
+        <div class="btn-row wrap">
+          <button class="btn primary" id="celebrateBtn">Celebrate again 🎊</button>
+          <button class="btn ghost" data-next>Rate my surprise ⭐</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 8: RATE THE SURPRISE ============ -->
+    <section class="scene" data-scene="rating">
+      <div class="card">
+        <div class="emoji-big">⭐</div>
+        <h2 class="title">Rate this surprise!</h2>
+        <p class="subtitle">be honest... but choose wisely 😏</p>
+        <div class="stars" id="stars">
+          <span class="star" data-star="1">⭐</span>
+          <span class="star" data-star="2">⭐</span>
+          <span class="star" data-star="3">⭐</span>
+          <span class="star" data-star="4">⭐</span>
+          <span class="star" data-star="5">⭐</span>
+        </div>
+        <p class="reveal" id="ratingReveal"></p>
       </div>
     </section>
 

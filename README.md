@@ -1,8 +1,8 @@
 # Happy Birthday Krishna 🎂
 
-A cute, funny, interactive birthday surprise site — knock-knock joke, silly quizzes,
-runaway "No" buttons, blow-the-candles, cut-the-cake, photo gallery, a typed love note,
-music, confetti and a modern animated background.
+A cute, funny, interactive birthday surprise site — knock-knock joke, silly questions,
+playful "No" buttons that keep begging until they say yes, blow-the-candles, cut-the-cake,
+photo gallery, a typed love note, music, confetti and a soft animated background.
 
 ## Add your own stuff (2 things)
 

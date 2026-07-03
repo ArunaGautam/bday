@@ -9,6 +9,9 @@ function showScene(index) {
   scenes.forEach((s, i) => s.classList.toggle("active", i === index));
   current = index;
   window.scrollTo({ top: 0, behavior: "smooth" });
+  // replay the card entrance animation so every scene feels alive
+  const card = scenes[index].querySelector(".card");
+  if (card) { card.style.animation = "none"; void card.offsetWidth; card.style.animation = ""; }
   if (scenes[index].dataset.scene === "letter") typeLetter();
 }
 
@@ -60,7 +63,7 @@ if (giftbox) {
 // ---------- floating background balloons/hearts ----------
 (function floaties() {
   const decor = document.querySelector(".bg-decor");
-  const emojis = ["🎈", "💛", "💜", "🎂", "🌸", "✨", "🎀", "🧁"];
+  const emojis = ["🎂", "🧁", "🎈", "🌸", "🌼", "🪷", "🎂", "💗", "✨", "🎀", "🎂", "🌺"];
   for (let i = 0; i < 22; i++) {
     const el = document.createElement("div");
     el.className = "floaty";
@@ -160,58 +163,77 @@ const nagLines = [
   { t: "pleaseee tumda koki 😭", s: "you'll laugh, trust me 👉👈" },
   { t: "okok last time i'm asking mottu 🥹", s: "say yesss na..." },
 ];
-let nagIdx = -1;
-let jokeGaveUp = false;
-if (jokeYes) {
-  jokeYes.addEventListener("click", () => { startMusic(); nextScene(); });
+// ---------- reusable playful Yes/No game ----------
+// Logic: the MESSAGE does the pleading (that's the site talking). The buttons
+// are always in HER voice. Each time she taps "No", she softens a little
+// ("hmm... → acha fine → chalo, yes") until she happily agrees. She literally
+// can't stay on "no" — it keeps talking her into a yes.
+function playfulYesNo(yesBtn, noBtn, { herSteps, onYes, onPlea, giveIn }) {
+  let i = 0;
+  let done = false;
 
-  const dodge = () => {
-    if (jokeGaveUp) return;
+  const finish = () => { if (done) return; done = true; startMusic(); onYes(); };
+  yesBtn.addEventListener("click", finish);
+
+  noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
     startMusic();
-    nagIdx++;
 
-    if (nagIdx < nagLines.length) {
-      // update the funny nagging words + eager Yes button
-      askTitle.textContent = nagLines[nagIdx].t;
-      askSub.textContent = nagLines[nagIdx].s;
-      jokeYes.textContent = ["Okok yes 😄", "Fineee yes 🥰", "Yes yes tell me 😍", "OKAAY TELL ME 🤣"][Math.min(nagIdx, 3)];
-      jokeNo.textContent = ["catch me 😝", "nope nope 🙈", "too slow 😜", "hehe 🏃"][Math.min(nagIdx, 3)];
+    if (noBtn.dataset.yes === "1") { finish(); return; }
 
-      // run away to a random spot on screen
-      jokeNo.classList.add("fleeing");
-      const pad = 20;
-      const w = jokeNo.offsetWidth || 120;
-      const h = jokeNo.offsetHeight || 48;
-      const x = pad + Math.random() * (window.innerWidth - w - pad * 2);
-      const y = pad + Math.random() * (window.innerHeight - h - pad * 2);
-      jokeNo.style.left = x + "px";
-      jokeNo.style.top = y + "px";
+    if (i < herSteps.length) {
+      noBtn.textContent = herSteps[i]; // her wavering reply
+      if (onPlea) onPlea(i);           // the site keeps pleading in the message
+      i++;
+      // gentle, contained nudge — the Yes leans in, the No softens
+      yesBtn.style.transform = `scale(${Math.min(1 + i * 0.1, 1.22)})`;
+      noBtn.style.transform = `scale(${Math.max(1 - i * 0.1, 0.82)})`;
+      yesBtn.classList.add("throb");
     } else {
-      // give up — No comes back and turns into a yes too
-      jokeGaveUp = true;
-      askTitle.textContent = "yaaay okok here it goes 🎉";
-      askSub.textContent = "you win 🥹";
-      jokeNo.classList.remove("ghost", "fleeing");
-      jokeNo.classList.add("primary");
-      jokeNo.style.position = "";
-      jokeNo.style.left = "";
-      jokeNo.style.top = "";
-      jokeNo.textContent = "haha fine 😅";
-      burstConfetti(20);
+      // she gives in — only the bottom "No" blooms; calm the top Yes down
+      yesBtn.classList.remove("throb");
+      yesBtn.style.transform = "";
+      noBtn.dataset.yes = "1";
+      noBtn.classList.remove("ghost");
+      noBtn.classList.add("primary");
+      noBtn.style.transform = "";
+      noBtn.textContent = giveIn || "chalo, yes! 😄";
+      bloom(noBtn);
     }
-  };
-
-  jokeNo.addEventListener("mouseenter", dodge);
-  jokeNo.addEventListener("click", (e) => {
-    if (jokeGaveUp) { nextScene(); return; }
-    e.preventDefault();
-    dodge();
   });
-  jokeNo.addEventListener("touchstart", (e) => {
-    if (jokeGaveUp) { nextScene(); return; }
-    e.preventDefault();
-    dodge();
-  }, { passive: false });
+}
+
+// a little "bloom" pop + flower burst when she comes around to yes
+function bloom(el) {
+  el.classList.remove("bloom");
+  void el.offsetWidth;
+  el.classList.add("bloom");
+  const r = el.getBoundingClientRect();
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
+  const flowers = ["🌸", "🌼", "🌺", "🪷", "💖", "✨"];
+  for (let n = 0; n < 12; n++) {
+    const f = document.createElement("div");
+    f.className = "petal-burst";
+    f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+    f.style.left = cx + "px";
+    f.style.top = cy + "px";
+    const ang = (Math.PI * 2 * n) / 12 + Math.random() * 0.5;
+    const dist = 60 + Math.random() * 70;
+    f.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+    f.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 900);
+  }
+}
+
+if (jokeYes) {
+  playfulYesNo(jokeYes, jokeNo, {
+    herSteps: ["acha 🙄"],
+    onYes: nextScene,
+    onPlea: () => { askSub.textContent = "please na, ek baar 🥺"; },
+    giveIn: "chalo, sunao 😄",
+  });
 }
 
 // ============================================================
@@ -250,9 +272,9 @@ knockStep.addEventListener("click", () => {
 // ============================================================
 const hottestReveal = document.getElementById("hottestReveal");
 const teases = {
-  me: "You?? 😏 nice try... but noooo 🙅",
-  you: "Aww confident 😎 but nope 🙅",
-  celeb: "A celebrity? 🌟 pfff not even close 🙅",
+  celeb: "A celebrity? 🌟 nope 🙅",
+  model: "A supermodel? 💃 not quite 🙅",
+  miss: "Miss Universe? 👑 close, but no 🙅",
 };
 let hotTries = 0;
 document.querySelectorAll("[data-hot]").forEach((btn) => {
@@ -261,11 +283,11 @@ document.querySelectorAll("[data-hot]").forEach((btn) => {
     hotTries++;
     const key = btn.getAttribute("data-hot");
     if (hotTries < 2) {
-      showReveal(hottestReveal, teases[key] + "  (guess again 👀)");
+      showReveal(hottestReveal, teases[key] + "  (keep guessing 👀)");
     } else {
-      showReveal(hottestReveal, "It's KRISHNA, obviously! 😍🔥 the hottest girl in the whole world... my katori 🌍💖");
+      showReveal(hottestReveal, "Nope... it's YOU, Krishna 😍🔥 the hottest girl in the world 💖");
       burstConfetti(50);
-      addContinue(hottestReveal, "Awww 😘 next");
+      addContinue(hottestReveal, "aww, next 😘");
     }
   });
 });
@@ -278,7 +300,7 @@ const braveStep = document.getElementById("braveStep");
 const braveSteps = [
   "She can fight lions 🦁, dragons 🐉, even Mondays 📅...",
   "Truly the bravest warrior alive ⚔️...",
-  "meanwhile her inner child: \"aru yrrr ajaaa 🥺👉👈\" ... 😂😂😂",
+  "meanwhile her inner child: \"aruu ajaa yrrrr😂\"",
 ];
 let braveIdx = -1;
 braveStep.addEventListener("click", () => {
@@ -296,67 +318,34 @@ braveStep.addEventListener("click", () => {
 });
 
 // ============================================================
-//  SCENE 4 & 5 — Yes / No with runaway "No" button
+//  SCENE 4 & 5 — Blow candles / Cut cake  (grow-Yes, shrink-No game)
 // ============================================================
-const noLines = [
-  "No 🙄", "Nope try again 😜", "Are you sure? 🥺", "Really? 😢",
-  "Pleaseee 🙏", "Pretty please 🍬", "Don't be like that 😭", "Okay last chance 👉👈",
-];
-
-document.querySelectorAll(".btn.runaway").forEach((noBtn) => {
-  let escapes = 0;
-
-  const flee = () => {
-    escapes++;
-    // change text to be funnier each time
-    noBtn.textContent = noLines[Math.min(escapes, noLines.length - 1)];
-
-    if (escapes >= noLines.length) {
-      // give up: turn "No" into a "Yes" too 😄
-      noBtn.classList.remove("fleeing", "ghost");
-      noBtn.classList.add("primary");
-      noBtn.style.position = "";
-      noBtn.style.left = "";
-      noBtn.style.top = "";
-      noBtn.textContent = "Ok fine... YES! 🥳";
-      noBtn.setAttribute("data-answer", "yes");
-      noBtn.setAttribute("data-target", noBtn.closest(".scene").dataset.scene);
-      return;
-    }
-
-    // jump to a random spot on screen
-    noBtn.classList.add("fleeing");
-    const pad = 20;
-    const w = noBtn.offsetWidth || 120;
-    const h = noBtn.offsetHeight || 48;
-    const x = pad + Math.random() * (window.innerWidth - w - pad * 2);
-    const y = pad + Math.random() * (window.innerHeight - h - pad * 2);
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
-  };
-
-  noBtn.addEventListener("mouseenter", flee);
-  noBtn.addEventListener("click", (e) => {
-    // if it's already converted to yes, let the yes handler run
-    if (noBtn.getAttribute("data-answer") === "yes") return;
-    e.preventDefault();
-    flee();
-  });
-  // touch devices: tapping also makes it flee (until it becomes yes)
-  noBtn.addEventListener("touchstart", (e) => {
-    if (noBtn.getAttribute("data-answer") === "yes") return;
-    e.preventDefault();
-    flee();
-  }, { passive: false });
-});
-
-// YES handlers (also used once "No" converts to yes)
-document.querySelectorAll('[data-answer="yes"]').forEach((btn) => {
-  btn.addEventListener("click", () => {
-    startMusic();
-    const target = btn.getAttribute("data-target");
-    if (target === "candles") doBlowCandles();
-    else if (target === "cutcake") doCutCake();
+const yesNoConfig = {
+  candles: {
+    herSteps: ["naa 🙄"],
+    sitePleas: ["arre please na, ek baar 🥺"],
+    giveIn: "chalo, yes! 🥳",
+    onYes: doBlowCandles,
+  },
+  cutcake: {
+    herSteps: ["naa 🙄"],
+    sitePleas: ["please na, bas ek slice 🥺"],
+    giveIn: "chalo, yes! 🍰",
+    onYes: doCutCake,
+  },
+};
+Object.keys(yesNoConfig).forEach((sceneName) => {
+  const scene = document.querySelector(`[data-scene="${sceneName}"]`);
+  if (!scene) return;
+  const yesBtn = scene.querySelector('[data-answer="yes"]');
+  const noBtn = scene.querySelector('[data-answer="no"]');
+  const sub = scene.querySelector(".subtitle");
+  const cfg = yesNoConfig[sceneName];
+  playfulYesNo(yesBtn, noBtn, {
+    herSteps: cfg.herSteps,
+    onYes: cfg.onYes,
+    giveIn: cfg.giveIn,
+    onPlea: (i) => { if (sub) sub.textContent = cfg.sitePleas[Math.min(i, cfg.sitePleas.length - 1)]; },
   });
 });
 
@@ -368,7 +357,7 @@ function doBlowCandles() {
     setTimeout(() => f.classList.add("out"), i * 300);
   });
   burstConfetti(70);
-  showReveal(reveal, "Whoooosh! 💨 Candles out, wish made! 🌟 (i hope it was about me, mottu 😏)");
+  showReveal(reveal, "Whoooosh! 💨 Candles out, wish made! 🌟 it'll definitely come true 💫");
   addContinue(reveal, "Yay 🎂 next");
 }
 
@@ -389,6 +378,32 @@ document.getElementById("celebrateBtn").addEventListener("click", () => {
 });
 
 // ============================================================
+//  SCENE 8 — Rate the surprise (every rating gets a comeback 😏)
+// ============================================================
+const ratingReveal = document.getElementById("ratingReveal");
+const ratingMsgs = {
+  1: "1 star?! after all this effort?? 😤 i'm calling the zoo to take you back 🦁",
+  2: "2 stars? my heart 💔 rude... but okay 😪",
+  3: "3 stars?? mid?? chalo at least you're honest 😑",
+  4: "4 stars! sooo close... give the 5th one na, kanjoos 😝",
+  5: "5 stars! correct answer 😎 (you still smell like the zoo though 🐒💖)",
+};
+document.querySelectorAll("#stars .star").forEach((star) => {
+  star.addEventListener("click", () => {
+    startMusic();
+    const n = Number(star.dataset.star);
+    document.querySelectorAll("#stars .star").forEach((s) => {
+      s.classList.remove("lit");
+      if (Number(s.dataset.star) <= n) {
+        setTimeout(() => s.classList.add("lit"), Number(s.dataset.star) * 60);
+      }
+    });
+    showReveal(ratingReveal, ratingMsgs[n]);
+    if (n === 5) burstConfetti(70);
+  });
+});
+
+// ============================================================
 //  Helpers
 // ============================================================
 function showReveal(el, text) {
@@ -402,7 +417,7 @@ function addContinue(afterEl, label) {
   // avoid adding twice
   if (afterEl.parentNode.querySelector(".auto-continue")) return;
   const btn = document.createElement("button");
-  btn.className = "btn primary auto-continue";
+  btn.className = "btn primary auto-continue blink";
   btn.style.marginTop = "18px";
   btn.textContent = label;
   btn.addEventListener("click", nextScene);
@@ -411,12 +426,11 @@ function addContinue(afterEl, label) {
 
 // ---------- letter typing effect ----------
 const letterMessage =
-  "Dear Krishna,\n" +
-  "(my mottu, katori, tumda koki 🥰)\n\n" +
+  "Dear Krishna,\n\n" +
   "Happy Birthday to the smartest, silliest, bravest girl I know 💛 " +
   "Thank you for every laugh, every 'aru yrrr ajaaa', and for just being you. " +
-  "May this year be full of science wins, cake, and zero Mondays 😄\n\n" +
-  "Wishing you all the happiness in the world, my mottu. 🎂✨";
+  "May this year be full of science wins, cake, and endless smiles 😄\n\n" +
+  "Wishing you all the happiness in the world, my mottu. 🎂❤️";
 let letterDone = false;
 function typeLetter() {
   if (letterDone) return;
